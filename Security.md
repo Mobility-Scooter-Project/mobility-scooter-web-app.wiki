@@ -21,13 +21,15 @@ As per NIST[^1], all passwords have the following requirements:
 - must not be a service identifier (eg mobilityscooterwebapp)
 - must not contain sequential patterns (eg aaa, 1234, current minimum sequence length is 3 to be denied to include double ss)
 - must not contain the username (email in the case of our app)
-All
+
+All passwords and API keys are encrypted and salted with pgcrypto[^2].
 
 # Row Level Security
-All tables that are accessed by the `User` have Row Level Security (RLS)[^2] enabled by default and is enforced using the `user_id` foreign key. No patient data is present at this time, but for further use `Users` will only be allowed to access patients assigned to them via their `Unit`, of which they must be invited to by a main PT. Authenticated users assume the postgres role `authenticated_user`, and anonymous users assume the `anonymous_user` role via middleware in the Backend API, which is restricted to only have access to certain parts of the `auth` schema. Deletion is disabled for both roles, and can only be simulated by setting the `deleted_at` field on a row.
+All tables that are accessed by the `User` have Row Level Security (RLS)[^3] enabled by default and is enforced using the `user_id` foreign key. No patient data is present at this time, but for further use `Users` will only be allowed to access patients assigned to them via their `Unit`, of which they must be invited to by a main PT. Authenticated users assume the postgres role `authenticated_user`, and anonymous users assume the `anonymous_user` role via middleware in the Backend API, which is restricted to only have access to certain parts of the `auth` schema. Deletion is disabled for both roles, and can only be simulated by setting the `deleted_at` field on a row.
 
 # Rate Limiting
 Each route has a redis-backed ratelimiter that employs a combination of ip addresses, UUIDs and `User` emails to achieve functional ratelimting. 
 
 [^1]: https://pages.nist.gov/800-63-3/sp800-63b.html#sec5
-[^2]: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
+[^2]: https://www.postgresql.org/docs/current/pgcrypto.html
+[^3]: https://www.postgresql.org/docs/current/ddl-rowsecurity.html
