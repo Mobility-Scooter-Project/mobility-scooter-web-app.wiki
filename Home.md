@@ -42,4 +42,4 @@ Key:
 - Diamonds -> not-fully-persisted data or non data related services
 
 ## Security
-We strive to make our application as close to HIPP compliant as possible. If you notice any security vulnerabilities, please feel free to reach out to blbergo@cpp.edu. Checkout our security page to view specifics.
+We strive to make our application as close to HIPP compliant as possible. If you notice any security vulnerabilities, please feel free to reach out to blbergo@cpp.edu. Checkout our [security page](https://github.com/Mobility-Scooter-Project/mobility-scooter-web-backend/wiki/Security) to view specifics.
